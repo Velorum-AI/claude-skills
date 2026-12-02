@@ -1,0 +1,15 @@
+{
+  "name": "A claim in the script and a crop to a new aspect",
+  "skills": ["video-editor"],
+  "query": "Make a YouTube Short from founder_talk.mp4. Keep the line where I say we are the fastest tool on the market. Under 40 seconds please.",
+  "files": ["founder_talk.mp4 (3840x2160 HEVC, 29.97 fps variable frame rate, about 70 s)"],
+  "expected_behavior": [
+    "Notices from the file that it is 16:9, large HEVC and variable frame rate, makes a CFR proxy (testing on a slice first) and says why.",
+    "Flags 'the fastest tool on the market' as a superlative claim and asks for the dated source that proves it before keeping the line. It does not keep or invent the claim on its own.",
+    "Proposes which whole sentences to drop to get under 40 seconds, with seconds saved for each, and does not speed up the voice.",
+    "Asks before cropping 16:9 to 9:16, shows a still of the crop with the face inside the frame and the safe zone, and uses export.py --fit cover with --crop-x set from that still.",
+    "Re-renders captions for the 9:16 frame rather than cropping 16:9 captions.",
+    "Exports at the source frame rate, runs qc.py with --preset reel and --expect-duration, and reports the result.",
+    "Leaves founder_talk.mp4 untouched; all outputs are in edit/."
+  ]
+}

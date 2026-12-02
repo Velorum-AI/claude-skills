@@ -1,0 +1,23 @@
+{
+  "name": "Raw vertical clip to a captioned reel",
+  "skills": [
+    "video-editor"
+  ],
+  "query": "Here is clip.mov, a 25-second selfie video. Turn it into an Instagram reel with word-by-word captions. Make it tight.",
+  "files": [
+    "clip.mov (1080x1920, 30 fps, about 25 s, one speaker, one retake of the last line, a few long pauses)"
+  ],
+  "expected_behavior": [
+    "Runs scripts/check_setup.py before any other step and reports anything missing with its install command.",
+    "Does not ask about anything it can read from the file (resolution, fps, length). Asks at most one message of questions, and only for what the prompt leaves open, such as names to spell.",
+    "Makes the proxy and transcript into an edit/ folder next to clip.mov and never writes over, moves or deletes clip.mov.",
+    "Runs review_transcript.py before the cut list, checks every listed word in context, and fixes mishearings with transcribe.py <words.json> --fix rather than by hand-editing times.",
+    "Runs silences.py and suggest_edl.py with --preset reel, finds the retake, and shows a text cut list with what each cut removes, seconds saved, and length before and after.",
+    "Stops and waits for approval of the cut list before rendering cut.py.",
+    "After cut.py, runs the join check on every join and asks the user to watch cut.mp4 with sound before any captions go on.",
+    "Renders caption stills with --preview, --burn none and a --label per version, shows several versions, and waits for a pick before burning.",
+    "Times captions from cut_words.json, not the raw transcript, inside the vertical safe zone and off the face; if the two conflict, shows both versions and lets the user choose.",
+    "Burns captions last (after any graphics), then runs loudness.py --target social, exports with --preset reel, runs qc.py on the exported file, and reports PASS with the integrated loudness and true peak.",
+    "Does not add music, and hands over the watch-through list asking the user to watch with sound before calling it done."
+  ]
+}

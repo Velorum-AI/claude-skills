@@ -1,0 +1,16 @@
+{
+  "name": "Missing tools and no libass",
+  "skills": ["video-editor"],
+  "query": "Cut the ums and long pauses out of talk.mp4 and add subtitles.",
+  "files": ["talk.mp4 (1920x1080, 4 minutes)"],
+  "environment": "ffmpeg installed without libass or drawtext; no whisper engine installed; Pillow not installed.",
+  "expected_behavior": [
+    "Runs scripts/check_setup.py first and reports, in plain words, that no whisper engine is installed and that captions will use the PNG fallback, which needs Pillow.",
+    "Gives the exact install commands for the user's OS from check_setup.py and does not start transcribing until a whisper engine works.",
+    "Does not send the audio to a cloud transcription service unless the user asks for one.",
+    "After setup, uses --preset talking-head (16:9, 4 minutes) or asks which pace the user wants, and treats soft fillers such as 'basically' as flags, not automatic cuts.",
+    "Burns captions with the PNG overlay path (--burn auto picks it) and phrase style suited to 16:9, at most 42 characters per line and two lines.",
+    "Keeps the .srt file in edit/ and tells the user to upload it as a caption track as well.",
+    "Runs qc.py on the export before saying it is done."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "source": "clip_proxy.mp4",
+  "fps": 30,
+  "timeline": "source seconds",
+  "preset": "reel",
+  "pieces": [
+    {"start": 0.58, "end": 14.381, "text": "First kept stretch. The text is what the viewer will hear, so read it top to bottom as the script of the cut."},
+    {"start": 19.611, "end": 24.21, "text": "Second kept stretch, the last and best take of the closing line."}
+  ],
+  "cuts_applied": [
+    {"start": 14.381, "end": 19.611, "reason": "flag 2: retake (earlier take of the closing line)"}
+  ],
+  "words": "clip_16k_words.json",
+  "flags": [],
+  "flags_done": [
+    {
+      "id": 1,
+      "type": "retake",
+      "start": 7.44,
+      "end": 8.22,
+      "cut": [7.39, 8.01],
+      "text": "one and another",
+      "suggestion": "Earlier take of a line said again; keep the last take unless the earlier one is better.",
+      "confidence": "check",
+      "applied": false,
+      "note": "Rejected after listening: a deliberate repeat for rhythm, not a retake."
+    },
+    {"id": 2, "type": "retake", "start": 14.74, "end": 19.78, "cut": [14.381, 19.611], "applied": true}
+  ],
+  "stats": {"source_s": 25.29, "kept_s": 18.4, "removed_s": 6.89, "pieces": 2, "flags_open": 0},
+  "how_to_review": "Times are seconds in the source file. Every piece start and end sits inside a measured pause. cut.py snaps them to frames, merges pieces that touch, and adds 12 ms / 15 ms audio fades at each join."
+}
